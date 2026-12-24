@@ -178,7 +178,10 @@ func parseOneLine(line string) (*constant.OneFile, error) {
 		tag = "dance"
 	} else if strings.Contains(of.Channel, "ssyy06") {
 		tag = "dance"
+	} else if strings.Contains(of.Channel, "PingLunQuZiyuan") {
+		tag = "dance"
 	}
+
 	// 通用逻辑：如果 tag 位置出现的是 subtag（角色别名），自动提升系列名为 tag，原名为 subtag
 	if subtag == "" && tag != "" {
 		if original, ok := zh2enMap[tag]; ok {
