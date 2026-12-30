@@ -16,7 +16,8 @@ func Discussion(uri string, p constant.Parameter) {
 	dir := p.GetMainFolder()
 	proxy := p.GetProxy()
 	if strings.Contains(uri, "#") {
-		dir = filepath.Join(dir, strings.Split(uri, "#")[1])
+		// 目录名同样清洗空白，避免空格导致保存失败
+		dir = filepath.Join(dir, util.NormalizeName(strings.Split(uri, "#")[1]))
 		uri = strings.Split(uri, "#")[0]
 	}
 	channelId, chatId := parseUrl(uri)

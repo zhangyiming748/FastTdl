@@ -46,6 +46,13 @@ func ReadByLine(fp string) []string {
 	return lines
 }
 
+// NormalizeName 将字符串中的连续空白替换为单个下划线，并去掉首尾空白
+// s: 待清洗的字符串
+// returns: 清洗后的字符串
+func NormalizeName(s string) string {
+	return strings.Join(strings.Fields(s), "_")
+}
+
 // 按行写文件
 func WriteByLine(fp string, s []string) error {
 	file, err := os.OpenFile(fp, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0666)

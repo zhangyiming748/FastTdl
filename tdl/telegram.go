@@ -170,6 +170,10 @@ func parseOneLine(line string) (*constant.OneFile, error) {
 	}
 	params := strings.Replace(line, originUrl, "", 1)
 	tag, subtag, filename, offset, capacity, err := getParam(params)
+	// 清洗各段中的空白，避免空格导致目录名、文件名或入库内容异常
+	tag = util.NormalizeName(tag)
+	subtag = util.NormalizeName(subtag)
+	filename = util.NormalizeName(filename)
 	if strings.Contains(of.Channel, "luowo007") {
 		tag = "dance"
 	} else if strings.Contains(of.Channel, "rewu8666") {
